@@ -15,7 +15,7 @@ def calculate_subtotal(items):
 
 def calculate_tax(subtotal):
     """Calculate 8.25% tax."""
-    return round(subtotal * 0.1, 2)
+    return round(subtotal * 0.0825, 2)
 
 
 def calculate_total(items):
@@ -35,7 +35,7 @@ def discount_for_members(items, member=True):
 def find_item(items, name):
     """Find an item by name, ignoring letter case."""
     for item in items:
-        if item.name == name:
+        if item.name.casefold() == name.casefold():
             return item
     return None
 
